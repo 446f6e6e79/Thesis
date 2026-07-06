@@ -1,0 +1,2 @@
+# Technical terms, names, and other words that are not misspellings.
+# One entry per line. Read by `./build.sh check` (TeXtidote's --dict flag).
