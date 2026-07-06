@@ -1,0 +1,7 @@
+# all LaTeX build output goes here (see .latexmkrc); keep only the final pdf
+build/*
+!build/*.pdf
+
+# epstopdf's conversion cache, written next to the source .eps
+*-eps-converted-to.pdf
+.DS_Store

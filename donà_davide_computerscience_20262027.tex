@@ -1,0 +1,74 @@
+% DISI Master's thesis template - Department of Information Engineering and Computer Science
+
+% 2 side format
+\documentclass[epsfig,a4paper,11pt,titlepage,twoside,openany]{book}
+\usepackage{epsfig}
+\usepackage{plain}
+\usepackage{setspace}
+\usepackage[paperheight=29.7cm,paperwidth=21cm,outer=1.5cm,inner=2.5cm,top=2cm,bottom=2cm]{geometry} % layout setting
+\usepackage{titlesec} % custom setup title of chanpter
+% \usepackage{newtxtext,newtxmath} % times new roman
+
+\singlespacing
+
+\begin{document}
+
+  % no page number
+  \pagenumbering{gobble}
+  \input{chapters/00_front-matter/front}
+
+  \clearpage
+
+  % Acknowledgements section is optional
+  \input{chapters/01_acknowledgements/acknowledgements}
+  \clearpage
+  \pagestyle{plain} % no heading, footer with centered page number
+
+  % page number with Arabic format
+  \mainmatter
+
+  % Target length: ~70 pages, counting toc + abstract + chapters,
+  % excluding title page, acknowledgements, and appendix.
+
+    \tableofcontents
+    \clearpage
+
+    % no page break between chapters within this group
+    \begingroup
+      \renewcommand{\cleardoublepage}{}
+      \renewcommand{\clearpage}{}
+      % chapter heading as "X   Title" instead of "Chapter X" / "Title"
+      \titleformat{\chapter}
+        {\normalfont\Huge\bfseries}{\thechapter}{1em}{}
+
+      \titlespacing*{\chapter}{0pt}{0.59in}{0.02in}
+      \titlespacing*{\section}{0pt}{0.20in}{0.02in}
+      \titlespacing*{\subsection}{0pt}{0.10in}{0.02in}
+
+      \input{chapters/02_abstract/abstract}
+      % Abstract must be max 3 pages: context, motivation, problem,
+      % techniques used, and outcomes.
+
+      % add new chapters here as chapters/0N_name/name (keep numbering in reading order)
+      \input{chapters/03_introduction/introduction}
+
+
+    \endgroup
+
+
+    \addcontentsline{toc}{chapter}{Bibliography}
+    \bibliographystyle{plain}
+    \bibliography{resources/biblio}
+    % Entries must be alphabetical by first author's surname. Cite books as
+    % author, year, publisher, edition; journal articles as author, title,
+    % journal, volume/issue, pages; conference papers as author, year, title,
+    % conference name/place/date, pages; web sources with URL, author/title
+    % if available, and retrieval date.
+
+    \titleformat{\chapter}
+        {\normalfont\Huge\bfseries}{Appendix \thechapter}{1em}{}
+    % Appendix / attachment section is optional
+    \appendix
+    \input{chapters/04_appendix/appendix}
+
+\end{document}
